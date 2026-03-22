@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://public-frontend-cos.metadl.com/mgx/img/favicon_atoms.ico" type="image/x-icon">
+    <title>PetVida - Tu Pet Shop de Confianza</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Nunito:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+    <!-- Background Animation Container -->
+    <div id="bg-animation" class="bg-animation-container"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#inicio" class="nav-logo">
+                <span class="logo-icon">🐾</span>
+                <span class="logo-text">PetVida</span>
+            </a>
+            <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">
+                <span class="hamburger"></span>
+                <span class="hamburger"></span>
+                <span class="hamburger"></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#inicio" class="nav-link">Inicio</a></li>
+                <li><a href="#productos" class="nav-link">Productos</a></li>
+                <li><a href="#nosotros" class="nav-link">Nosotros</a></li>
+                <li><a href="#contacto" class="nav-link">Contacto</a></li>
+                <li class="nav-cart-item">
+                    <button id="cartToggle" class="cart-btn" aria-label="Ver carrito">
+                        <span>🛒</span>
+                        <span id="cartCount" class="cart-count">0</span>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-bg-overlay"></div>
+        <div class="hero-content fade-in">
+            <span class="hero-badge">🐶 Envíos en el día</span>
+            <h1 class="hero-title">Tu mejor amigo,<br>en las mejores manos</h1>
+            <p class="hero-sutitle">En <strong>PetVida</strong> combinamos lo que tu mascota necesita con la practicidad
+                que buscás. Envíos en el día.</p>
+            <a href="#productos" class="btn btn-primary hero-cta">Ver catálogo</a>
+        </div>
+        <div class="hero-image fade-in">
+            <img src="https://mgx-backend-cdn.metadl.com/generate/images/1018631/2026-03-21/ebd4064a-7b9e-4ac5-87e2-f5fddd1e51a7.png"
+                alt="Perro feliz en PetVida" loading="eager">
+        </div>
+        <div class="hero-wave">
+            <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+                <path d="M0,60 C360,120 720,0 1080,60 C1260,90 1380,80 1440,60 L1440,120 L0,120 Z" fill="#ffffff" />
+            </svg>
+        </div>
+    </section>
+
+    <!-- Categorías / Inventario -->
+    <section class="categories" id="productos">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Nuestros Productos</span>
+                <h2 class="section-title">Todo lo que tu mascota necesita</h2>
+                <p class="section-desc">Seleccionamos las mejores marcas con el mismo cariño que le tenés a tu
+                    compañero.</p>
+                <div class="search-container fade-in">
+                    <div class="search-wrapper glass-card">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="productSearch" placeholder="Buscar productos (ej: alimento, rascador...)"
+                            aria-label="Buscar productos">
+                        <button id="clearSearch" class="clear-btn" aria-label="Limpiar búsqueda">&times;</button>
+                    </div>
+                </div>
+
+                <!-- Category Filters -->
+                <div class="category-filters fade-in">
+                    <button class="filter-btn active" data-category="Todos">Todos</button>
+                    <button class="filter-btn" data-category="Alimento">Alimento</button>
+                    <button class="filter-btn" data-category="Juguetes">Juguetes</button>
+                    <button class="filter-btn" data-category="Higiene">Higiene</button>
+                    <button class="filter-btn" data-category="Accesorios">Accesorios</button>
+                </div>
+
+                <div id="products-grid" class="categories-grid fade-in">
+                </div>
+
+                <div class="load-more-container fade-in">
+                    <button id="loadMoreBtn" class="btn btn-outline load-more-btn">Ver más productos</button>
+                </div>
+    </section>
+
+    <!-- Sobre Nosotros -->
+    <section class="about" id="nosotros">
+        <div class="container">
+            <div class="about-wrapper">
+                <div class="about-visual fade-in">
+                    <div class="about-card glass-card">
+                        <div class="about-stat">
+                            <span class="stat-number">5+</span>
+                            <span class="stat-label">Años de experiencia</span>
+                        </div>
+                    </div>
+                    <div class="about-card glass-card">
+                        <div class="about-stat">
+                            <span class="stat-number">2K+</span>
+                            <span class="stat-label">Clientes felices</span>
+                        </div>
+                    </div>
+                    <div class="about-card glass-card">
+                        <div class="about-stat">
+                            <span class="stat-number">500+</span>
+                            <span class="stat-label">Productos</span>
+                        </div>
+                    </div>
+                    <div class="about-card glass-card">
+                        <div class="about-stat">
+                            <span class="stat-number">⭐</span>
+                            <span class="stat-label">4.9 en Google</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-content fade-in">
+                    <span class="section-tag">Sobre Nosotros</span>
+                    <h2 class="section-title">No somos solo un Pet Shop,<br>somos vecinos</h2>
+                    <p class="about-text">Nacimos para simplificar la vida de los dueños de mascotas en Argentina.
+                        Elegimos cada marca con el mismo amor con el que vos elegís su nombre. Somos modernos, prácticos
+                        y mascoteros.</p>
+                    <div class="about-features">
+                        <div class="feature-item">
+                            <span class="feature-check">✓</span>
+                            <span>Envíos en el día</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-check">✓</span>
+                            <span>Marcas seleccionadas</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-check">✓</span>
+                            <span>Asesoramiento personalizado</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-check">✓</span>
+                            <span>Atención humana y cercana</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonios -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Testimonios</span>
+                <h2 class="section-title">Lo que dicen nuestros clientes</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card glass-card fade-in">
+                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Atención impecable y envíos rapidísimos. Desde que los descubrí no
+                        compro en otro lado. Rocco está feliz con sus juguetes nuevos."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">🐕</div>
+                        <div class="author-info">
+                            <strong>Lucía y Rocco</strong>
+                            <span>Cliente desde 2023</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card glass-card fade-in">
+                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Asesoramiento real y productos únicos. Me ayudaron a elegir el alimento
+                        ideal para Luna y se nota la dferencia. ¡Súper recomendados!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">🐈</div>
+                        <div class="author-info">
+                            <strong>Javier y Luna</strong>
+                            <span>Cliente desde 2024</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Horarios e Información -->
+    <section class="info-section" id="contacto">
+        <div class="container">
+            <div class="info-wrapper">
+                <div class="info-card glass-card fade-in">
+                    <span class="info-icon">🕐</span>
+                    <h3>Horarios de Atención</h3>
+                    <div class="schedule">
+                        <div class="schedule-row">
+                            <span class="schedule-day">Lunes a Viernes</span>
+                            <span class="schedule-time">09:00 - 20:00 hs</span>
+                        </div>
+                        <div class="schedule-row">
+                            <span class="schedule-day">Sábados</span>
+                            <span class="schedule-time">10:00 - 14:00 hs</span>
+                        </div>
+                        <div class="schedule-row closed">
+                            <span class="schedule-day">Domingos y Feriados</span>
+                            <span class="schedule-time">Cerrado</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="info-card glass-card fade-in">
+                    <span class="info-icon">📍</span>
+                    <h3>Ubicación</h3>
+                    <p class="info-address">Av. Corrientes 1234<br>Palermo, Buenos Aires<br>Argentina</p>
+                    <a href="https://maps.google.com" target="_blank" rel="noopener" class="btn btn-outline">Ver en
+                        Google Maps</a>
+                </div>
+                <div class="info-card glass-card fade-in">
+                    <span class="info-icon">📞</span>
+                    <hContacto Rápido</h3>
+                        <div class="contact-methods">
+                            <a href="tel:+5491112345678" class="contact-item">
+                                <span>📱</span> +54 9 11 1234-5678
+                            </a>
+                            <a href="mailto:hola@petvida.com.ar" class="contact-item">
+                                <span>✉️</span> hola@petvida.com.ar
+                            </a>
+                            <a href="https://instagram.com" target="_blank" rel="noopener" class="contact-item">
+                                <span>📸</span>petvida.ar
+                            </a>
+                        </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="#inicio" class="nav-logo">
+                        <span class="logo-icon">🐾</span>
+                        <span class="logo-text">PetVida</span>
+                    </a>
+                    <p class="footer-desc">Tu pet shop de confianza enArgentina. Productos premium para mascotas
+                        felices.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Navegación</h4>
+                    <a href="#inicio">Inicio</a>
+                    <a href="#productos">Productos</a>
+                    <a href="#nosotros">Nosotros</a>
+                    <a href="#contacto">Contacto</a>
+                </div>
+                <div class="footer-social">
+                    <h4>Seguinos</h4>
+                    <div class="social-icons">
+                        <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"
+                            class="social-link">📸</a>
+                        <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"
+                            class="socal-link">👍</a>
+                        <a href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok"
+                            class="socal-link">🎵</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 PetVida. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/5491112345678?text=Hola!%20Quiero%20consultar%20por%2productos" target="_blank"
+        rel="noopener" class="whatsapp-float" aria-label="Contactar por WhatsApp">
+        <svg viewBox="0 0 32 32" width="28" height="28" fill="#fff">
+            <pth
+                d="M16.004 0h-.008C7.174 0 0 7.176 0 16.004c0 3.502 1.14 6.742 3.072 9.37L1.062 31.14l5.964-1.97a15.93 15.93 0 008.978 2.766C24.826 31.936 32 24.76 32 16.004S24.826 0 16.004 0zm9.318 22.614c-.39 1.1-1.932 2.012-3.172 2.278-.848.18-1.956.324-5.684-1.222-4.772-1.978-7.838-6.828-8.076-7.144-.228-.316-1.918-2.554-1.918-4.872s1.214-3.456 1.644-3.928c.43-.472.94-.59 1.252-.59.312 0 .624.002.898.016.288.014.674-.11 1.054.804.39.94 1.328 3.238 1.444 3.472.118.234.196.508.04.816-.156.312-.234.506-.468.78-.234.274-.492.612-.702.822-.234.234-.478.488-.206.958.274.468 1.216 2.006 2.61 3.25 1.792 1.6 3.302 2.096 3.77 2.33.468.234.742.196 1.016-.118.274-.312 1.172-1.368 1.484-1.838.312-.468.624-.39 1.054-.234.43.156 2.726 1.286 3.194 1.52.468.234.78.352.898.546.116.196.116 1.126-.274 2.226z" />
+        </svg>
+        <span class="whatsapp-tooltip">¡Chateá con nosotros!</span>
+    </a>
+
+    <script type="module" src="./script.js"></script>
+
+    <!-- Shopping Cart Sidebar -->
+    <div id="cartSidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Mi Carrito 🐾</h3>
+            <button id="closeCart" class="close-btn">&times;</button>
+        </div>
+        <div id="cartItems" class="cart-items">
+            <!-- Items will be added here -->
+            <p class="empty-cart-msg">Tu carrito está vacío</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotalValue">$0</span>
+            </div>
+            <button id="checkoutBtn" class="btn btn-primary checkout-btn">
+                <span>Finalizar Pedido</span>
+                <span class="wsp-icon">📱</span>
+            </button>
+        </div>
+    </div>
+    <div id="cartOverlay" class="cart-overlay"></div>
+</body>
+
+</html>
